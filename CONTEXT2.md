@@ -2,28 +2,31 @@
 
 Este fichero deja constancia de las contradicciones detectadas entre la documentación y el código, qué se ha corregido y qué queda pendiente.
 
-## 1. Correcciones aplicadas
+## 1. Correcciones 
+1. Los DAO leían y escribían JSON directamente; SQLite no intervenía. Ahora SQLite (dond están los datos SQLite) → DAO (Leen los datos desde SQLite y los convierte en JAVA) → `AlmacenamientoJSONMasivo` (Recoge los datos y los escribe ordenados en JSON) → `clientes.json` y `pagos.json`. 
+`ExportadorSQLiteJSON.java` (llama a los DAO ClienteDAOSQLite y PagosDAOSQLite, `ClienteDAOSQLite.java para pedirle los datos de SQLite y se los pasa a `AlmacenamientoJSONMasivo`)
 
+2. `Conexion` abría y cerraba una conexión distinta en cada método; los DAO ni la usaban. `ConexionUnica` mantiene una sola CONEXIÓN para JDBC; JSON y CSV solo usan ficheros. 
 
-| 1 | Los DAO leían y escribían JSON directamente; SQLite no intervenía. | Flujo SQLite → DAO → `AlmacenamientoJSONMasivo` → `datos/clientes.json` y `datos/pagos.json`. | `ExportadorSQLiteJSON.java`, `ClienteDAOSQLite.java`, `PagosDAOSQLite.java` |
-| 2 | `Conexion` abría y cerraba una conexión distinta en cada método; los DAO ni la usaban. | `ConexionUnica` mantiene una sola `Connection` para JDBC; JSON y CSV solo usan ficheros. | `ConexionUnica.java` |
-| 3 | «Los triggers crean las tablas» y «autocommit=SQLite». | Los triggers mantienen el histórico de precios; Java usa autocommit en operaciones simples y transacción explícita en operaciones críticas. | `AGENTS.md` |
-| 4 | Los scripts SQL se describían como SQLite pero contenían `DROP DATABASE`, `ENGINE=InnoDB`, `ENUM`, `DELIMITER`. | Los scripts ya están convertidos a sintaxis SQLite y se lanzan con `sql/EjecutarScripts.java`. | `sql/*.sql`, `CONTEXT.md` |
-| 5 | Documentación con entidades `&#x20;`, guiones bajos escapados y versión de driver equivocada (`3.49.1.0`). | Markdown limpio y versión real `sqlite-jdbc-3.45.1.0.jar`. | `CONTEXT.md`, `AGENTS.md` |
-| 6 | Erratas: «confrimar», «consulas», «AlmacenaminetoJSON», «me preguntara», «para crear los tablas». | Corregidas. | `AGENTS.md` |
-| 7 | No existía `conext2.md`. | Se crea este fichero con el registro de correcciones. | `CONTEXT2.md` |
+3. Los scripts SQL se describían como SQLite pero contenían comandos de MYSQL. Los scripts ya están convertidos a sintaxis SQLite y se lanzan con `sql/EjecutarScripts.java`. 
+
+4. Error antes: La documentación tenía códigos raros (&#x20;), guiones bajos y ponía mal la versión del driver. Ahora está todo más limpio y la versión real del driver usada es sqlite-jdbc-3.45.1.0.jar.
+
+5. Erratas: Tenía faltas de ortografía y nombres mal escritos en la documentación anterior («confrimar», «consulas», «AlmacenaminetoJSON», «me preguntara», «para crear los tablas»); ya corregidos o señalados para limpiar el texto.
+
+6. No existía `context2.md`. Se crea este fichero con el registro de correcciones. 
 
 ## 2. Clases añadidas
 
-- **`ConexionUnica`** — singleton con una única `Connection` SQLite, `PRAGMA foreign_keys = ON` y mensajes de error claros si falta el driver o `slf4j-api`.
+- **`ConexionUnica`** — Una única CONEXIÓN SQLite, `PRAGMA foreign_keys = ON` y mensajes de error claros si falta el driver o `slf4j-api`.
 - **`ClienteDAOSQLite`** — consultas JDBC sobre `clientes`; si la tabla solo tiene `id` y `nombre`, añade `telefono` y `matricula` sin borrar filas.
-- **`PagosDAOSQLite`** — DAO sobre la tabla puente `pagos_repostaje`, con el mismo formato que `Pagos` (id, id_cliente, fecha, importe, litros, combustible).
-- **`AlmacenamientoJSONMasivo`** — escritura completa y ordenada de ambos JSON, con escape de comillas; mantiene el contrato `Almacenamiento`.
-- **`ExportadorSQLiteJSON`** — orquesta SQLite → DAO → JSON y puede ejecutarse desde `main`.
+- **`PagosDAOSQLite`** — DAO sobre la tabla `pagos_repostaje`, con el mismo formato que `Pagos` (id, id_cliente, fecha, importe, litros, combustible).
+- **`AlmacenamientoJSONMasivo`** — escritura completa y ordenada de ambos JSON.
+- **`ExportadorSQLiteJSON`** — SQLite → DAO → JSON y puede ejecutarse desde `main` (Pide los datos a los DAO y se los pasa a AlmacenamientoJSONMasivo para guardarlos en JSON).
 
 Las clases originales (`Main`, `Conexion`, `ClienteDAO`, `PagosDAO`, `AlmacenamientoJSON`, `Traductora`, ...) se conservan: no se ha borrado ni reescrito ninguna.
 
-## 3. Deuda técnica pendiente (no tocada por respeto al alcance)
+## 3. Qué queda pendiente
 
 1. **CRÍTICO — falta `slf4j-api`.** `sqlite-jdbc-3.45.1.0.jar` no lo incluye. Sin él, `Class.forName("org.sqlite.JDBC")` lanza `NoClassDefFoundError`, que `Conexion` y `sql/EjecutarScripts.java` no capturan correctamente (capturan solo `ClassNotFoundException`). Solución: añadir `slf4j-api` al classpath / al módulo de IntelliJ. Hasta entonces, ninguna conexión JDBC funciona.
 2. **`gasolinera.db` solo tiene `clientes(id, nombre)`** y vacía. Hay que ejecutar los scripts para crear el esquema completo; el DAO SQLite amplía la tabla antigua como parche temporal.
@@ -50,5 +53,5 @@ Las clases originales (`Main`, `Conexion`, `ClienteDAO`, `PagosDAO`, `Almacenami
 - **Ubicación:** `AGENTS.md`, `CONTEXT.md`, `CONTEXT2.md` y `style.md` están en la raíz de `RA2-JDBC/`. `style.md` resume mi estilo de trabajo; `src/model/CONTEXT2.md.txt` es solo un borrador antiguo.
 - **Scripts ya corregidos:** los ficheros `sql/01_esquema.sql` ... `sql/04_comprobaciones.sql` están en sintaxis SQLite y `sql/EjecutarScripts.java` los lanza sobre `gasolinera.db`.
 - **`slf4j-api` ya añadido:** está en la raíz y en el módulo de IntelliJ, junto al driver SQLite.
-- **Modelos añadidos:** además de lo listado en el apartado 2, se han creado `TarjetaFidelizacion`, `AsignacionFuncion`, `AcuerdoSuministro`, `Campana`, `InscripcionCampana` e `HistorialPrecio` para cubrir las tablas que no tenían POJO.
+- **Modelos añadidos:** además de lo listado en el apartado 2, se han creado `TarjetaFidelizacion`, `AsignacionFuncion`, `AcuerdoSuministro`, `Campana`, `InscripcionCampana` e `HistorialPrecio`.
 - **Alcance:** tras un «no hagas nada / deshaz lo hecho» se revierten los cambios propios y no se editan los `.md` hasta confirmación; los documentos los escribo yo.
