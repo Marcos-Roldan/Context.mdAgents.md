@@ -23,7 +23,7 @@ El código va en `src/` y `src/model/`, los scripts en `sql/`, y los archivos ge
 
 ## Cómo escribo el código
 
-- Los modelos son clases normales en `src/model/`: campos privados, constructor, getters/setters y `toString()`.
+- Los modelos son clases normales de JAVA en `src/model/` que representan los datos de cada entidad del programa (atributos, constructor, getters/setters y toString()`.
 - Nombres y comentarios en español, con los bloques `// ATRIBUTOS`, `// CONSTRUCTOR`, `// GETTERS Y SETTERS` y `// STRING`.
 - Prefiero bucles clásicos para ordenar en los DAO, y métodos con nombres en español (`AltaCliente`, `ListarCliente`, `ConsultarPagos`).
 - Conservo las clases originales aunque añada una versión corregida; no borro trabajo previo sin preguntar.
