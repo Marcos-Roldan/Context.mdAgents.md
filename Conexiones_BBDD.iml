@@ -11,6 +11,7 @@
       <library>
         <CLASSES>
           <root url="jar://$MODULE_DIR$/sqlite-jdbc-3.45.1.0.jar!/" />
+          <root url="jar://$MODULE_DIR$/slf4j-api-2.0.13.jar!/" />
         </CLASSES>
         <JAVADOC />
         <SOURCES />

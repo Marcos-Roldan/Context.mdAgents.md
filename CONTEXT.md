@@ -8,6 +8,7 @@ RA2-JDBC/
 ├── gasolinera.db                    # Base de datos SQLite en uso
 ├── identifier.sqlite
 ├── sqlite-jdbc-3.45.1.0.jar         # Driver JDBC (requiere slf4j-api)
+├── slf4j-api-2.0.13.jar             # Necesario para que arranque el driver
 ├── Conexiones_BBDD.iml              # Módulo de IntelliJ IDEA
 ├── AGENTS.md                        # Instrucciones y decisiones corregidas
 ├── CONTEXT.md                       # Este fichero: estructura y capas

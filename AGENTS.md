@@ -27,7 +27,7 @@ PERMISOS
 
 DECISIONES CORREGIDAS (preguntas y respuestas)
 
-1. Ejecucución JSON y CSV. El flujo correcto es: los DAO piden los datos a SQLite → SQLite se los entrega → el almacenamiento JSON los recoge y los escribe ordenados en `clientes.json` y `pagos.json`. Antes los DAO leían y escribían JSON directamente; esa responsabilidad ahora está separada en `ExportadorSQLiteJSON` y `AlmacenamientoJSONMasivo`. Los CSV siguen migrando `Traductora`.
+1. Ejecución JSON y CSV. El flujo correcto es: los DAO piden los datos a SQLite → SQLite se los entrega → el almacenamiento JSON los recoge y los escribe ordenados en `clientes.json` y `pagos.json`. Antes los DAO leían y escribían JSON directamente; esa responsabilidad ahora está separada en `ExportadorSQLiteJSON` y `AlmacenamientoJSONMasivo`. Los CSV los migra `Traductora`.
 2. Gestión de la conexión. Una única `Connection` compartida durante todo el programa. JDBC la usa para consultar; las clases JSON y CSV no necesitan conexión porque solo manejan ficheros. No se abre una conexión nueva por cada consulta.
 3. Control de transacciones. Java mantiene el `autocommit` activo para consultas y altas simples. Las operaciones críticas (registrar ventas, pagos o devoluciones) deben agruparse con `setAutoCommit(false)`, `commit()` y `rollback()`. SQLite aporta las restricciones (`CHECK`, `FOREIGN KEY`) y los triggers (histórico de precios); los triggers no sustituyen a las transacciones.
 

@@ -4,8 +4,7 @@ Este fichero deja constancia de las contradicciones detectadas entre la document
 
 ## 1. Correcciones aplicadas
 
-| # | Antes (incorrecto) | Ahora (corregido) | Dónde |
-|---|---|---|---|
+
 | 1 | Los DAO leían y escribían JSON directamente; SQLite no intervenía. | Flujo SQLite → DAO → `AlmacenamientoJSONMasivo` → `datos/clientes.json` y `datos/pagos.json`. | `ExportadorSQLiteJSON.java`, `ClienteDAOSQLite.java`, `PagosDAOSQLite.java` |
 | 2 | `Conexion` abría y cerraba una conexión distinta en cada método; los DAO ni la usaban. | `ConexionUnica` mantiene una sola `Connection` para JDBC; JSON y CSV solo usan ficheros. | `ConexionUnica.java` |
 | 3 | «Los triggers crean las tablas» y «autocommit=SQLite». | Los triggers mantienen el histórico de precios; Java usa autocommit en operaciones simples y transacción explícita en operaciones críticas. | `AGENTS.md` |
@@ -49,6 +48,7 @@ Las clases originales (`Main`, `Conexion`, `ClienteDAO`, `PagosDAO`, `Almacenami
 ## 5. Notas añadidas para entender el estado (30/11/2026)
 
 - **Ubicación:** `AGENTS.md`, `CONTEXT.md`, `CONTEXT2.md` y `style.md` están en la raíz de `RA2-JDBC/`. `style.md` resume mi estilo de trabajo; `src/model/CONTEXT2.md.txt` es solo un borrador antiguo.
-- **Scripts (pendiente):** a fecha de hoy los ficheros `sql/01_esquema.sql` ... `sql/04_comprobaciones.sql` siguen en sintaxis MySQL (`DROP DATABASE`, `ENGINE=InnoDB`, `ENUM`, `DELIMITER`, `TRUNCATE`) y `sql/EjecutarScripts.java` no está en el proyecto. La fila 4 y el apartado 4 describen el estado objetivo, no el actual.
+- **Scripts ya corregidos:** los ficheros `sql/01_esquema.sql` ... `sql/04_comprobaciones.sql` están en sintaxis SQLite y `sql/EjecutarScripts.java` los lanza sobre `gasolinera.db`.
+- **`slf4j-api` ya añadido:** está en la raíz y en el módulo de IntelliJ, junto al driver SQLite.
 - **Modelos añadidos:** además de lo listado en el apartado 2, se han creado `TarjetaFidelizacion`, `AsignacionFuncion`, `AcuerdoSuministro`, `Campana`, `InscripcionCampana` e `HistorialPrecio` para cubrir las tablas que no tenían POJO.
 - **Alcance:** tras un «no hagas nada / deshaz lo hecho» se revierten los cambios propios y no se editan los `.md` hasta confirmación; los documentos los escribo yo.
