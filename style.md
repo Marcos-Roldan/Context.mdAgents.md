@@ -18,7 +18,7 @@ El código va en `src/` y `src/model/`, los scripts en `sql/`, y los archivos ge
 - Trabajo por capas separadas: **SQLite** (`gasolinera.db` + scripts), **Java** (menú, DAO, modelo), **almacenamiento** (JSON/CSV) y **documentación** en la raíz.
 - Hay una única conexión compartida (`ConexionUnica`). Las clases JSON y CSV no abren conexiones: solo manejan ficheros.
 - El acceso a datos va siempre por DAO. El flujo correcto es SQLite → DAO → exportador JSON → `datos/clientes.json` y `datos/pagos.json`, ordenados.
-- Los CSV (`clientes.csv`, `pagos_repostajes.csv`) son el origen, son donde se leen los datos de entrada; `Traductora` los migra a JSON al arrancar si hace falta. Se leen desde la raíz, no desde `datos/`.
+- Los CSV (`clientes.csv`, `pagos_repostajes.csv`) son el origen, es simplemente el lugar de donde salen los datos para luego guardarlos en otro sitio; `Traductora` los migra a JSON al arrancar si hace falta. Se leen desde la raíz, no desde `datos/`.
 - SQLite aporta las restricciones (`CHECK`, `FOREIGN KEY`) y el trigger `trg_historial_precio`. Los triggers no crean tablas ni sustituyen a las transacciones.
 
 ## Cómo escribo el código
