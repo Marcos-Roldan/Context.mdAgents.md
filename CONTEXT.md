@@ -4,7 +4,6 @@ Aplicación Java para una gasolinera con tienda: datos persistidos en SQLite, ac
 
 ## Estructura del proyecto
 
-```text
 RA2-JDBC/
 ├── gasolinera.db                    # Base de datos SQLite en uso
 ├── identifier.sqlite
@@ -60,7 +59,6 @@ RA2-JDBC/
         ├── Surtidor.java
         ├── TarjetaFidelizacion.java
         └── Venta.java
-```
 
 Los ficheros CSV antiguos (`clientes.csv` y `pagos_repostajes.csv`) se leen desde la **raíz del proyecto**, no desde `datos/`; `Traductora` los usa solo como origen de migración.
 

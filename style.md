@@ -4,14 +4,13 @@ Este fichero está en la raíz de `RA2-JDBC/`, junto a `AGENTS.md`, `CONTEXT.md`
 
 ## Dónde están mis archivos
 
-| Archivo | Dónde está | Para qué sirve |
-|---|---|---|
-| `AGENTS.md` | Raíz de `RA2-JDBC/` | Reglas, entorno, permisos y decisiones corregidas |
-| `CONTEXT.md` | Raíz de `RA2-JDBC/` | Estructura del proyecto, capas y flujo de exportación |
-| `CONTEXT2.md` | Raíz de `RA2-JDBC/` | Correcciones aplicadas, clases añadidas y deuda técnica |
-| `style.md` | Raíz de `RA2-JDBC/` | Este resumen de cómo trabajo |
-| `README.md` | Raíz de `RA2-JDBC/` | Pendiente de contenido propio |
-| `src/model/CONTEXT2.md.txt` | `src/model/` | Borrador antiguo, **no vigente** |
+
+AGENTS.md` | Raíz de `RA2-JDBC/` | Reglas, entorno, permisos y decisiones corregidas |
+CONTEXT.md` | Raíz de `RA2-JDBC/` | Estructura del proyecto, capas y flujo de exportación |
+CONTEXT2.md` | Raíz de `RA2-JDBC/` | Correcciones aplicadas, clases añadidas y deuda técnica |
+style.md` | Raíz de `RA2-JDBC/` | Este resumen de cómo trabajo |
+README.md` | Raíz de `RA2-JDBC/` | Pendiente de contenido propio |
+src/model/CONTEXT2.md.txt` | `src/model/` | Borrador antiguo, **no vigente** | Borrado porque estaba mal, solo tenía las tablas de cómo se organizaba la carpeta.
 
 El código va en `src/` y `src/model/`, los scripts en `sql/`, y los archivos generados en `datos/`.
 
