@@ -1,6 +1,6 @@
 # CONTEXT2 — Correcciones aplicadas y estado real
 
-Este fichero deja constancia de las contradicciones detectadas entre la documentación y el código, qué se ha corregido y qué queda pendiente.
+Este fichero deja escrito las contradicciones detectadas entre la documentación y el código, qué se ha corregido y qué queda pendiente.
 
 ## 1. Correcciones 
 1. Los DAO leían y escribían JSON directamente; SQLite no intervenía. Ahora SQLite (dond están los datos SQLite) → DAO (Leen los datos desde SQLite y los convierte en JAVA) → `AlmacenamientoJSONMasivo` (Recoge los datos y los escribe ordenados en JSON) → `clientes.json` y `pagos.json`. 
