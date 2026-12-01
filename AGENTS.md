@@ -14,7 +14,7 @@ INSTRUCCIONES
 ENTORNO DE DESARROLLO
 
 - Lenguaje: Java 21.
-- Base de datos: SQLite (`gasolinera.db`).
+- Base de datos: SQLite (`gasolinera.db`)
 - Conectividad: `sqlite-jdbc-3.45.1.0.jar`. Dependencia obligatoria: `slf4j-api` (es portable y ordenado, permite cambiar de BBDD o actualizar el driver sin volver a poner el código de JAVA); sin ella el driver no se inicializa.
 - IDE: IntelliJ IDEA.
 
